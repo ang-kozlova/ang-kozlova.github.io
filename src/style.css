@@ -516,3 +516,12 @@ html[data-theme="dark"] {
   [data-theme="dark"] .track { border-radius: 15px; }
   [data-theme="dark"] .cover { border-radius: 9px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 420ms;
+    animation-timing-function: ease-in-out;
+  }
+}
