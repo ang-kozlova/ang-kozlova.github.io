@@ -35,3 +35,14 @@ for (const item of document.querySelectorAll("[data-track]")) {
 
 if (count === 20) status.hidden = true;
 else if (count > 0) status.textContent = `Доступно аудиозаписей: ${count} из 20.`;
+
+for (const toggle of document.querySelectorAll(".track-toggle")) {
+  const frame = document.getElementById(toggle.getAttribute("aria-controls"));
+  toggle.addEventListener("click", () => {
+    const opening = frame.hidden;
+    frame.hidden = !opening;
+    toggle.setAttribute("aria-expanded", String(opening));
+    if (opening) frame.src = frame.dataset.src;
+    else frame.removeAttribute("src");
+  });
+}

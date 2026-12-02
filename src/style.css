@@ -224,3 +224,25 @@ footer {
 @media (max-width: 420px) {
   .track-player, .track-error, .track-embed { grid-column: 1 / -1; }
 }
+
+.track-toggle {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.track-toggle .track-play-icon {
+  position: absolute;
+  inset: 24%;
+  width: 52%;
+  height: auto;
+}
+
+.track-toggle:is(:hover, :focus-visible) > img:first-child {
+  filter: brightness(.7);
+}
+
+.track-toggle:focus-visible {
+  outline: 2px solid #852015;
+  outline-offset: 3px;
+}

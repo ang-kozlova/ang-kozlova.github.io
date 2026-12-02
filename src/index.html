@@ -42,7 +42,7 @@
       </div>
       <div class="playlist-inner">
         <h2 id="playlist-title">На пластинке места не хватило.<br>Для тебя — хватит.</h2>
-        <p class="audio-status" id="audio-status">Cornfield Chase можно включить в плеере под треком.</p>
+        <p class="audio-status" id="audio-status">Нажми на обложку Cornfield Chase, чтобы открыть плеер.</p>
         <ol class="tracks">
         <li data-track="01"><div class="track">
           <span class="cover"><img src="assets/2-frame.png" alt="" loading="lazy"></span>
@@ -65,9 +65,9 @@
           <span class="track-info"><span class="title">Космонавт / Lumen</span><span class="from">от Артёма</span></span><span class="duration">02:58</span>
         </div></li>
         <li data-track="06"><div class="track">
-          <span class="cover"><img src="assets/2-frame5.png" alt="" loading="lazy"></span>
+          <button class="cover track-toggle" type="button" aria-label="Плеер Cornfield Chase" aria-expanded="false" aria-controls="cornfield-player"><img src="assets/2-frame5.png" alt="" loading="lazy"><img class="track-play-icon" src="assets/2-play.svg" alt=""></button>
           <span class="track-info"><span class="title">Cornfield Chase / Hans Zimmer</span><span class="from">от Артёма</span></span><span class="duration">02:58</span>
-          <iframe class="track-embed" title="Cornfield Chase — плеер Яндекс Музыки" src="https://music.yandex.ru/iframe/album/12753751/track/20731767" width="614" height="244" loading="lazy"></iframe>
+          <iframe id="cornfield-player" class="track-embed" title="Cornfield Chase — плеер Яндекс Музыки" hidden data-src="https://music.yandex.ru/iframe/album/12753751/track/20731767" width="614" height="244" loading="lazy"></iframe>
         </div></li>
         <li data-track="07"><div class="track">
           <span class="cover"><img src="assets/2-frame6.png" alt="" loading="lazy"></span>
