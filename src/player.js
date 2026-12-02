@@ -11,38 +11,74 @@ for (const item of document.querySelectorAll("[data-track]")) {
 
   const track = item.querySelector(".track");
   const title = track.querySelector(".title img").alt;
-  const player = document.createElement("audio");
-  player.className = "track-player";
-  player.controls = true;
+  const cover = track.querySelector(".cover");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "cover track-toggle";
+  button.append(cover.firstElementChild);
+  cover.replaceWith(button);
+
+  const icon = document.createElement("img");
+  icon.className = "track-play-icon";
+  icon.alt = "";
+  button.append(icon);
+
+  const player = new Audio();
   player.preload = "none";
-  player.setAttribute("aria-label", title);
   player.src = `assets/audio/${number}.mp3`;
-  player.addEventListener("play", () => {
+
+  const progress = document.createElement("progress");
+  progress.className = "track-progress";
+  progress.max = 1;
+  progress.value = 0;
+  progress.setAttribute("aria-label", `Ход воспроизведения: ${title}`);
+  track.append(progress);
+
+  const message = document.createElement("p");
+  message.className = "track-error";
+  message.setAttribute("role", "status");
+  message.hidden = true;
+  track.append(message);
+
+  function updateButton() {
+    const playing = !player.paused && !player.ended;
+    icon.src = playing ? "assets/2-pause.svg" : "assets/2-play.svg";
+    button.setAttribute("aria-label", `${playing ? "Пауза" : "Воспроизвести"}: ${title}`);
+    track.classList.toggle("is-playing", playing);
+  }
+
+  function updateProgress() {
+    progress.value = Number.isFinite(player.duration) && player.duration > 0
+      ? player.currentTime / player.duration
+      : 0;
+  }
+
+  async function togglePlayback() {
+    if (!player.paused) {
+      player.pause();
+      return;
+    }
+    message.hidden = true;
     if (currentPlayer && currentPlayer !== player) currentPlayer.pause();
     currentPlayer = player;
-  });
-  player.addEventListener("error", () => {
-    const message = document.createElement("p");
-    message.className = "track-error";
-    message.setAttribute("role", "status");
-    message.textContent = "Аудиозапись не загрузилась.";
-    player.replaceWith(message);
-  }, { once: true });
+    try {
+      await player.play();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      message.textContent = "Аудиозапись не загрузилась. Попробуй ещё раз.";
+      message.hidden = false;
+    }
+  }
 
-  track.append(player);
+  button.addEventListener("click", togglePlayback);
+  for (const event of ["play", "pause", "ended"]) {
+    player.addEventListener(event, updateButton);
+  }
+  for (const event of ["loadedmetadata", "durationchange", "timeupdate", "ended"]) {
+    player.addEventListener(event, updateProgress);
+  }
+  updateButton();
   count += 1;
 }
 
-if (count === 20) status.hidden = true;
-else if (count > 0) status.textContent = `Доступно аудиозаписей: ${count} из 20.`;
-
-for (const toggle of document.querySelectorAll(".track-toggle")) {
-  const frame = document.getElementById(toggle.getAttribute("aria-controls"));
-  toggle.addEventListener("click", () => {
-    const opening = frame.hidden;
-    frame.hidden = !opening;
-    toggle.setAttribute("aria-expanded", String(opening));
-    if (opening) frame.src = frame.dataset.src;
-    else frame.removeAttribute("src");
-  });
-}
+if (!count) status.textContent = "Аудиозаписи появятся здесь.";

@@ -197,29 +197,18 @@ footer {
   font-size: .9rem;
 }
 
-.track-player {
-  grid-column: 2 / -1;
+.track.is-playing { background: white; }
+
+.track-progress {
+  grid-column: 1 / -1;
   width: 100%;
-  min-width: 0;
-  height: 44px;
+  height: 4px;
+  accent-color: var(--note-ink);
 }
 
 .track-error {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   font-size: .875rem;
-}
-
-.track:has(.track-player:focus-within) { background: white; }
-
-.track-embed {
-  grid-column: 2 / -1;
-  width: 100%;
-  min-width: 0;
-  border: 0;
-}
-
-@media (max-width: 420px) {
-  .track-player, .track-error, .track-embed { grid-column: 1 / -1; }
 }
 
 .track-toggle {
