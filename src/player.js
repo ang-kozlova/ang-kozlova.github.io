@@ -75,7 +75,21 @@ for (const item of document.querySelectorAll("[data-track]")) {
     updateProgress();
   });
 
+  let pressAnimation;
+
   async function togglePlayback() {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pressAnimation?.cancel();
+      pressAnimation = track.animate(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(.92)", offset: .35 },
+          { transform: "scale(1)" },
+        ],
+        { duration: 240, easing: "ease-out" },
+      );
+    }
+
     if (!player.paused) {
       player.pause();
       return;
