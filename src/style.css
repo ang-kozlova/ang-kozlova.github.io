@@ -328,8 +328,7 @@ footer {
 }
 
 .note strong { font-weight: inherit; }
-.dark-art, .signature-dark { display: none; }
-.glass-filter-definitions { position: absolute; pointer-events: none; }
+.dark-art, .glass-image { display: none; }
 
 .theme-toggle {
   position: fixed;
@@ -457,26 +456,39 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .note {
-  top: 8.15cqw;
-  width: 58.2cqw;
-  border: 2px solid #c8c0ff53;
-  border-radius: 16%;
-  padding: 5.2cqw 6.8cqw 4.2cqw;
-  background: linear-gradient(135deg, #c2b9ff36, #3a347237 46%, #5d50ff39);
-  backdrop-filter: blur(26px);
-  box-shadow: inset 2px 6px 6px #f4edff53, inset -5px -8px 12px #9a8bff50, 0 15px 34px #06061166;
-  color: #fff;
-  font: 500 3.89cqw/1.12 system-ui, sans-serif;
+  top: 8.125cqw;
+  width: 59.93cqw;
+  padding: 0;
+  background: none;
+  transform: none;
+  box-shadow: none;
 }
 
-[data-theme="dark"] .note :is(h1, p) { filter: url(#glass-refraction); }
-[data-theme="dark"] .note strong { font-weight: 850; }
-[data-theme="dark"] .desktop-break, [data-theme="dark"] .signature-light { display: none; }
-[data-theme="dark"] .signature-dark {
+[data-theme="dark"] .glass-image {
   display: block;
-  width: 8.5cqw;
-  aspect-ratio: 128.419 / 105.155;
-  background: url("assets/dark/signature.svg") center / contain no-repeat;
+  width: 100%;
+  height: auto;
+}
+
+[data-theme="dark"] .note :is(h1, p) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .signature-light { display: none; }
+
+[data-theme="dark"] .signature {
+  position: absolute;
+  inset: 78% 39% auto 43%;
+  height: 14%;
+  width: auto;
+  margin: 0;
+  border-radius: 12px;
 }
 
 [data-theme="dark"] :is(.lettering, .stroke, .flourish) { filter: brightness(0) invert(1); }
@@ -500,14 +512,7 @@ html[data-theme="dark"] {
 
 @media (max-width: 700px) {
   [data-theme="dark"] .opening { padding-bottom: 20vw; }
-  [data-theme="dark"] .note {
-    top: 12vw;
-    width: min(87vw, 480px);
-    padding: 7vw 7vw 5vw;
-    font-size: clamp(23px, 6vw, 40px);
-  }
-  [data-theme="dark"] .note :is(h1, p) { filter: url(#glass-refraction-small); }
-  [data-theme="dark"] .signature-dark { width: clamp(55px, 15vw, 94px); }
+  [data-theme="dark"] .note { top: 12vw; width: min(87vw, 480px); }
   [data-theme="dark"] .track { border-radius: 15px; }
   [data-theme="dark"] .cover { border-radius: 9px; }
 }
