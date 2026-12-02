@@ -373,8 +373,9 @@ html[data-theme="dark"] {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 52% 43% at 92% 38%, #1700a84a 0%, transparent 100%),
-    radial-gradient(ellipse 60% 29% at -3% 82%, #9b261c45 0%, transparent 100%);
+    radial-gradient(ellipse 65% 32% at 97% 24%, #291bc8a8 0%, #17127660 52%, transparent 100%),
+    radial-gradient(ellipse 67% 30% at -4% 78%, #a1303f91 0%, #661c3b4d 57%, transparent 100%),
+    linear-gradient(155deg, #33235f59 0%, #1111261a 36%, #220e4e45 65%, #15155168 100%);
 }
 
 [data-theme="dark"] .theme-toggle {
