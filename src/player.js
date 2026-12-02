@@ -3,6 +3,33 @@
 const availableTracks = new Set(window.giftAudioTracks);
 const status = document.getElementById("audio-status");
 const record = document.querySelector(".record");
+const recordMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let recordRotation;
+let recordPlaying = false;
+
+function syncRecordRotation() {
+  if (!recordPlaying || recordMotionPreference.matches) {
+    recordRotation?.pause();
+    return;
+  }
+
+  if (!recordRotation) {
+    recordRotation = record.animate(
+      [{ transform: "rotate(0turn)" }, { transform: "rotate(1turn)" }],
+      { duration: 36000, iterations: Infinity, easing: "linear" },
+    );
+  } else {
+    recordRotation.play();
+  }
+}
+
+function setRecordPlaying(playing) {
+  recordPlaying = playing;
+  syncRecordRotation();
+}
+
+recordMotionPreference.addEventListener("change", syncRecordRotation);
+
 let currentPlayer;
 let currentProgress;
 let count = 0;
@@ -109,7 +136,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
       currentProgress = progress;
       previousPlayer?.pause();
     }
-    record.classList.remove("is-spinning");
+    setRecordPlaying(false);
     try {
       await player.play();
     } catch (error) {
@@ -121,7 +148,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
 
   function updateRecord(event) {
     if (player === currentPlayer) {
-      record.classList.toggle("is-spinning", event.type === "playing" && !player.paused);
+      setRecordPlaying(event.type === "playing" && !player.paused);
     }
   }
 
