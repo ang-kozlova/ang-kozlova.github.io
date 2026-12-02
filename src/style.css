@@ -12,7 +12,7 @@
 }
 
 :root {
-  --paper: #f5efdc;
+  --paper: #e5e4e0;
   --ink: #bd190c;
   --note-ink: #d21200;
   --hand: "Eskal Font4You", Caveat, Neucha, cursive;
@@ -25,20 +25,7 @@
 body, h1, h2, p, figure, ol { margin: 0; }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid #852015; outline-offset: 4px; }
-main {
-  overflow: clip;
-  background:
-    url("assets/paper-grain.png"),
-    radial-gradient(ellipse 52% 12% at -5% 1%, #edb185, transparent 100%),
-    radial-gradient(ellipse 51% 11% at 91% 13%, #dedfb2, transparent 100%),
-    radial-gradient(ellipse 50% 11% at -9% 29%, #e0dfb0, transparent 100%),
-    radial-gradient(ellipse 42% 13% at 108% 35%, #f1c6a9, transparent 100%),
-    radial-gradient(ellipse 63% 14% at -14% 55%, #efc3a3, transparent 100%),
-    radial-gradient(ellipse 42% 15% at 103% 64%, #dcdcad, transparent 100%),
-    radial-gradient(ellipse 52% 12% at 6% 82%, #e3e1b5, transparent 100%),
-    radial-gradient(ellipse 47% 11% at 100% 96%, #edae83, transparent 100%),
-    linear-gradient(155deg, #f8edda, var(--paper) 48%, #f8eddd);
-}
+main { overflow: clip; }
 img { display: block; }
 
 .opening {
