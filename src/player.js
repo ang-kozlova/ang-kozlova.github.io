@@ -10,7 +10,9 @@ let count = 0;
 for (const item of document.querySelectorAll("[data-track]")) {
   const number = item.dataset.track;
   const track = item.querySelector(".track");
-  const title = track.querySelector(".title img").alt;
+  const titleElement = track.querySelector(".title");
+  const lettering = titleElement.querySelector("img");
+  const title = lettering?.dataset.audioTitle || lettering?.alt || titleElement.textContent.trim();
   const cover = track.querySelector(".cover");
   const button = document.createElement("button");
   button.type = "button";

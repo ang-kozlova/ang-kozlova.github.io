@@ -13,7 +13,7 @@ cp -R src/assets dist/assets
 {
   printf 'window.giftAudioTracks = ['
   separator=''
-  for file in dist/assets/audio/[01][0-9].mp3 dist/assets/audio/20.mp3; do
+  for file in dist/assets/audio/[0-9][0-9].mp3; do
     [ -s "$file" ] || continue
     number=${file##*/}
     number=${number%.mp3}
