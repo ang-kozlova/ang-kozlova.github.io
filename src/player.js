@@ -2,6 +2,7 @@
 
 const availableTracks = new Set(window.giftAudioTracks);
 const status = document.getElementById("audio-status");
+const record = document.querySelector(".record");
 let currentPlayer;
 let count = 0;
 
@@ -69,6 +70,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
     message.hidden = true;
     if (currentPlayer && currentPlayer !== player) currentPlayer.pause();
     currentPlayer = player;
+    record.classList.remove("is-spinning");
     try {
       await player.play();
     } catch (error) {
@@ -78,6 +80,15 @@ for (const item of document.querySelectorAll("[data-track]")) {
     }
   }
 
+  function updateRecord(event) {
+    if (player === currentPlayer) {
+      record.classList.toggle("is-spinning", event.type === "playing" && !player.paused);
+    }
+  }
+
+  for (const event of ["playing", "pause", "ended", "waiting", "error"]) {
+    player.addEventListener(event, updateRecord);
+  }
   button.addEventListener("click", togglePlayback);
   for (const event of ["play", "pause", "ended"]) {
     player.addEventListener(event, updateButton);

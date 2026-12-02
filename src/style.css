@@ -189,6 +189,16 @@ footer {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+
+  .record {
+    animation: record-spin 36s linear infinite paused;
+  }
+
+  .record.is-spinning { animation-play-state: running; }
+
+  @keyframes record-spin {
+    to { transform: rotate(1turn); }
+  }
 }
 
 .audio-status {
