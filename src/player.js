@@ -10,7 +10,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
   if (!availableTracks.has(number)) continue;
 
   const track = item.querySelector(".track");
-  const title = track.querySelector(".title").textContent;
+  const title = track.querySelector(".title img").alt;
   const player = document.createElement("audio");
   player.className = "track-player";
   player.controls = true;

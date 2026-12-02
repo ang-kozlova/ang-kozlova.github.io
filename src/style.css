@@ -90,22 +90,19 @@ img { display: block; }
 .photo-1 .s4 { top: 2.3%; left: 97.54%; width: 2.61%; }
 .photo-1 .s5 { top: 90.98%; left: 0; width: 99.84%; }
 
-.wish { position: absolute; font: 500 1.67cqw/1.16 var(--hand); }
-.top-left { top: 10.7%; left: 10.4%; width: 20%; text-align: right; transform: rotate(-2deg); }
-.top-middle { top: 15.1%; left: 37.3%; width: 28.5%; transform: rotate(-3deg); }
-.top-right { top: 19.2%; left: 76%; width: 17%; transform: rotate(-4deg); }
-.left-middle { top: 45.8%; left: 8.4%; width: 23%; transform: rotate(3deg); }
-.right-middle { top: 38.5%; left: 63.5%; width: 16%; text-align: right; transform: rotate(4deg); }
-.bottom-left { top: 73.5%; left: 13.75%; width: 21%; transform: rotate(-3deg); }
-.bottom-middle { top: 74.4%; left: 44%; width: 18%; transform: rotate(-3deg); }
-.bottom-right { top: 82.4%; left: 67.2%; width: 29%; text-align: right; transform: rotate(-5deg); }
+.wish { position: absolute; }
+.top-left { left: 10.347%; top: 10.645%; width: 19.826%; }
+.top-middle { left: 37.551%; top: 15.137%; width: 28.056%; }
+.top-right { left: 75.903%; top: 19.238%; width: 15.590%; }
+.left-middle { left: 8.472%; top: 45.801%; width: 23.681%; }
+.right-middle { left: 63.542%; top: 38.477%; width: 15.972%; }
+.bottom-left { left: 13.750%; top: 73.535%; width: 20.382%; }
+.bottom-middle { left: 43.958%; top: 74.414%; width: 16.979%; }
+.bottom-right { left: 67.222%; top: 82.422%; width: 27.986%; }
 .doodle { display: block; background: var(--note-ink); mask-repeat: no-repeat; }
 .collage .doodle { position: absolute; }
 .doodle-left { inset: 21.48% auto auto 16.94%; width: 13.27%; aspect-ratio: 1; mask: url("assets/1-rectangle41.png") 0 0 / contain no-repeat; }
 .doodle-right { inset: 43.88% auto auto 63.21%; width: 15.4%; aspect-ratio: 221.837 / 288.519; transform: rotate(5deg); mask: url("assets/1-rectangle40.png") 63% 100% / 73% 70% no-repeat; }
-.flourish-one { top: 46.87%; left: 68.2%; width: 10.56%; }
-.flourish-two { top: 40.53%; left: 67.8%; width: 4%; }
-.flourish-three { top: 78.9%; left: 25.3%; width: 8.82%; }
 .flourish-four { top: 31.4%; left: 50.1%; width: 13.6%; }
 
 .playlist {
@@ -145,7 +142,7 @@ img { display: block; }
 .cover { position: relative; width: clamp(44px, 4.31cqw, 62px); aspect-ratio: 1; overflow: hidden; background: #465f6a; }
 .cover > img:first-child { width: 100%; height: 100%; object-fit: cover; filter: brightness(.9); }
 .track-info { display: grid; gap: 2px; min-width: 0; }
-.title { font: 500 clamp(19px, 2.22cqw, 32px)/1.03 var(--hand); overflow-wrap: anywhere; }
+.lettering { width: min(100%, var(--lettering-width, 100%)); height: auto; }
 .from, .duration { font: italic clamp(12px, 1.38cqw, 20px)/1.2 system-ui, sans-serif; color: #50544b; }
 .duration { align-self: end; white-space: nowrap; }
 
@@ -174,16 +171,16 @@ footer {
   .signature img { width: clamp(55px, 15vw, 94px); }
   .collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 23px 14px; padding: 0 5vw 14vw; aspect-ratio: auto; }
   .photo-1 { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 3; width: min(68vw, 365px); margin: 0 auto; }
-  .wish { position: static; width: auto; font-size: clamp(17px, 4vw, 23px); text-align: left; }
-  .top-middle { grid-column: 1 / -1; max-width: 28ch; justify-self: center; text-align: center; }
-  .bottom-right { margin-top: 8px; grid-column: 1 / -1; text-align: right; justify-self: end; }
+  .wish { position: static; width: 100%; }
+  .top-middle { grid-column: 1 / -1; max-width: min(78vw, 404px); justify-self: center; }
+  .bottom-right { margin-top: 8px; grid-column: 1 / -1; max-width: min(78vw, 403px); justify-self: end; }
   .collage .doodle { z-index: -1; }
   .doodle-left { inset: 38% auto auto 0; width: 17%; }
   .doodle-right { inset: 49% 0 auto auto; width: 17%; }
   .flourish { display: none; }
   .playlist { padding: 8vw 0 13vw; }
   .playlist-inner { width: 90%; margin-inline: auto; }
-  .playlist h2 { width: fit-content; margin-bottom: 7vw; }
+  .playlist h2 { margin-bottom: 7vw; }
   .record { left: 59vw; top: -6vw; width: 64vw; opacity: .34; }
   .tracks { gap: 9px; }
   .track { padding: 10px; min-height: 64px; }
