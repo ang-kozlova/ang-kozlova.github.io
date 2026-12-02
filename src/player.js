@@ -4,6 +4,7 @@ const availableTracks = new Set(window.giftAudioTracks);
 const status = document.getElementById("audio-status");
 const record = document.querySelector(".record");
 let currentPlayer;
+let currentProgress;
 let count = 0;
 
 for (const item of document.querySelectorAll("[data-track]")) {
@@ -57,7 +58,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
     icon.src = playing ? "assets/2-pause.svg" : "assets/2-play.svg";
     button.setAttribute("aria-label", `${playing ? "Пауза" : "Воспроизвести"}: ${title}`);
     track.classList.toggle("is-playing", playing);
-    progress.hidden = player.ended || (player.paused && player.currentTime === 0);
+    progress.hidden = player !== currentPlayer || player.ended;
   }
 
   function updateProgress() {
@@ -80,8 +81,13 @@ for (const item of document.querySelectorAll("[data-track]")) {
       return;
     }
     message.hidden = true;
-    if (currentPlayer && currentPlayer !== player) currentPlayer.pause();
-    currentPlayer = player;
+    if (currentPlayer !== player) {
+      const previousPlayer = currentPlayer;
+      if (currentProgress) currentProgress.hidden = true;
+      currentPlayer = player;
+      currentProgress = progress;
+      previousPlayer?.pause();
+    }
     record.classList.remove("is-spinning");
     try {
       await player.play();
