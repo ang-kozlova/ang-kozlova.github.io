@@ -34,11 +34,15 @@ for (const item of document.querySelectorAll("[data-track]")) {
   player.preload = "none";
   player.src = `assets/audio/${number}.mp3`;
 
-  const progress = document.createElement("progress");
+  const progress = document.createElement("input");
+  progress.type = "range";
   progress.className = "track-progress";
-  progress.max = 1;
+  progress.min = 0;
+  progress.max = 0;
+  progress.step = 1;
   progress.value = 0;
-  progress.setAttribute("aria-label", `Ход воспроизведения: ${title}`);
+  progress.disabled = true;
+  progress.setAttribute("aria-label", `Перемотка: ${title}`);
   progress.hidden = true;
   track.append(progress);
 
@@ -57,10 +61,18 @@ for (const item of document.querySelectorAll("[data-track]")) {
   }
 
   function updateProgress() {
-    progress.value = Number.isFinite(player.duration) && player.duration > 0
-      ? player.currentTime / player.duration
-      : 0;
+    const duration = Number.isFinite(player.duration) ? player.duration : 0;
+    progress.disabled = duration <= 0;
+    progress.max = Math.ceil(duration);
+    progress.value = Math.round(player.currentTime);
+    progress.style.setProperty("--played", `${duration ? player.currentTime / duration * 100 : 0}%`);
   }
+
+  progress.addEventListener("input", () => {
+    if (progress.disabled) return;
+    player.currentTime = Math.min(progress.valueAsNumber, player.duration);
+    updateProgress();
+  });
 
   async function togglePlayback() {
     if (!player.paused) {
