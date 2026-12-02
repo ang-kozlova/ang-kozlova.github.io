@@ -24,4 +24,12 @@ cp -R src/assets dist/assets
   printf '];\n'
 } > dist/audio-files.js
 
+# Bust browser caches when the deployed scripts, manifest or styles change.
+for asset in audio-files.js player.js style.css; do
+  version=$(cksum < "dist/$asset")
+  version=${version%% *}
+  sed "s|\"$asset\"|\"$asset?v=$version\"|g" dist/index.html > dist/index.tmp
+  mv dist/index.tmp dist/index.html
+done
+
 test -s dist/index.html
