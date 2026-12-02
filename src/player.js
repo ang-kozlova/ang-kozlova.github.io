@@ -19,17 +19,23 @@ for (const item of document.querySelectorAll("[data-track]")) {
   cover.replaceWith(button);
 
   const icon = document.createElement("img");
-  icon.className = "track-play-icon";
+  icon.className = "track-play-icon play-icon";
+  icon.src = "assets/2-play.svg";
   icon.alt = "";
   button.append(icon);
 
   if (!availableTracks.has(number)) {
-    icon.src = "assets/2-play.svg";
     button.disabled = true;
     button.setAttribute("aria-label", `Аудиозапись пока недоступна: ${title}`);
     button.title = "Аудиозапись пока недоступна";
     continue;
   }
+
+  const pauseIcon = document.createElement("img");
+  pauseIcon.className = "track-play-icon pause-icon";
+  pauseIcon.src = "assets/2-pause.svg";
+  pauseIcon.alt = "";
+  button.append(pauseIcon);
 
   const player = new Audio();
   player.preload = "none";
@@ -55,7 +61,6 @@ for (const item of document.querySelectorAll("[data-track]")) {
 
   function updateButton() {
     const playing = !player.paused && !player.ended;
-    icon.src = playing ? "assets/2-pause.svg" : "assets/2-play.svg";
     button.setAttribute("aria-label", `${playing ? "Пауза" : "Воспроизвести"}: ${title}`);
     track.classList.toggle("is-playing", playing);
     progress.hidden = player !== currentPlayer || player.ended;

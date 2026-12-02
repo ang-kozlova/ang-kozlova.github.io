@@ -263,6 +263,15 @@ footer {
   height: auto;
 }
 
+.track-toggle .pause-icon,
+.track.is-playing .play-icon { opacity: 0; }
+
+.track.is-playing .pause-icon { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .track-toggle .track-play-icon { transition: opacity 240ms ease-in-out; }
+}
+
 .track-toggle:is(:hover, :focus-visible) > img:first-child {
   filter: brightness(.7);
 }
