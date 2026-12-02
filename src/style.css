@@ -275,3 +275,11 @@ footer {
 .track-toggle:disabled { cursor: default; }
 .track-toggle:disabled .track-play-icon { opacity: .42; }
 .track-toggle:disabled:hover > img:first-child { filter: brightness(.9); }
+
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url("assets/record-cursor.png") 1 1, auto; }
+
+  a, .track-toggle:not(:disabled), .track-progress:not(:disabled) {
+    cursor: url("assets/record-cursor.png") 1 1, pointer;
+  }
+}
