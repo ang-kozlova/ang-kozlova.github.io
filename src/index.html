@@ -20,6 +20,18 @@
     <span class="theme-symbol" aria-hidden="true"></span>
     Тёмная тема
   </button>
+  <svg class="glass-filter-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glass-refraction" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".009 .024" numOctaves="2" seed="12" result="glass-grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="glass-grain" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="glass-refraction-small" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".015 .033" numOctaves="2" seed="12" result="glass-grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="glass-grain" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <main>
     <div class="dark-art" aria-hidden="true">
       <div class="dark-art-plane">
