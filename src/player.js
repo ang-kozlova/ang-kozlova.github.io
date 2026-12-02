@@ -7,8 +7,6 @@ let count = 0;
 
 for (const item of document.querySelectorAll("[data-track]")) {
   const number = item.dataset.track;
-  if (!availableTracks.has(number)) continue;
-
   const track = item.querySelector(".track");
   const title = track.querySelector(".title img").alt;
   const cover = track.querySelector(".cover");
@@ -23,6 +21,14 @@ for (const item of document.querySelectorAll("[data-track]")) {
   icon.alt = "";
   button.append(icon);
 
+  if (!availableTracks.has(number)) {
+    icon.src = "assets/2-play.svg";
+    button.disabled = true;
+    button.setAttribute("aria-label", `Аудиозапись пока недоступна: ${title}`);
+    button.title = "Аудиозапись пока недоступна";
+    continue;
+  }
+
   const player = new Audio();
   player.preload = "none";
   player.src = `assets/audio/${number}.mp3`;
@@ -32,6 +38,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
   progress.max = 1;
   progress.value = 0;
   progress.setAttribute("aria-label", `Ход воспроизведения: ${title}`);
+  progress.hidden = true;
   track.append(progress);
 
   const message = document.createElement("p");
@@ -45,6 +52,7 @@ for (const item of document.querySelectorAll("[data-track]")) {
     icon.src = playing ? "assets/2-pause.svg" : "assets/2-play.svg";
     button.setAttribute("aria-label", `${playing ? "Пауза" : "Воспроизвести"}: ${title}`);
     track.classList.toggle("is-playing", playing);
+    progress.hidden = player.ended || (player.paused && player.currentTime === 0);
   }
 
   function updateProgress() {
