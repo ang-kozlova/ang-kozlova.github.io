@@ -1,0 +1,47 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="3972.72" height="6911.02" viewBox="0 0 3972.72 6911.02" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="9.72163e-07" y="0" width="3972.72" height="6911.02"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(68.87px);clip-path:url(#bgblur_0_0_98_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 61" filter="url(#filter0_f_0_98)" data-figma-bg-blur-radius="137.731">
+<use xlink:href="#stroke0_0_98" fill="url(#paint0_linear_0_98)"/>
+<use xlink:href="#stroke0_0_98" fill="url(#paint1_radial_0_98)"/>
+<use xlink:href="#stroke1_0_98" fill="url(#paint2_linear_0_98)"/>
+<use xlink:href="#stroke1_0_98" fill="url(#paint3_radial_0_98)"/>
+<use xlink:href="#stroke2_0_98" fill="url(#paint4_linear_0_98)"/>
+<use xlink:href="#stroke2_0_98" fill="url(#paint5_radial_0_98)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_98" x="9.72163e-07" y="0" width="3972.72" height="6911.02" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="68.8657" result="effect1_foregroundBlur_0_98"/>
+</filter>
+<clipPath id="bgblur_0_0_98_clip_path" transform="translate(-9.72163e-07 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M3521.24 5422.34C3227.65 6241.73 2755.28 6773.29 2222.57 6773.29C1794.18 6773.29 1404.8 6429.52 1116.05 5868.73C1116.05 5868.73 -1323.09 4298.04 1501.38 3664.2C4325.85 3030.37 904.884 1542.91 904.884 1542.91C1196.85 692.813 1678.21 137.731 2222.57 137.731C2860.02 137.731 3411.06 898.853 3672.78 2003.52L3597.01 3712.93L3521.24 5422.34Z"/>
+<path d="M610.166 3455.51C610.166 4406.38 804.565 5263.81 1116.05 5868.73C1116.05 5868.73 -1323.09 4298.04 1501.38 3664.2C4325.85 3030.37 904.884 1542.91 904.884 1542.91C719.236 2083.45 610.166 2743.27 610.166 3455.51Z"/>
+<path d="M3521.24 5422.34C3718.44 4871.97 3834.98 4191.74 3834.98 3455.51C3834.98 2934.79 3776.68 2442.08 3672.78 2003.52L3597.01 3712.93L3521.24 5422.34Z"/>
+</clipPath><linearGradient id="paint0_linear_0_98" x1="2222.58" y1="137.732" x2="2222.58" y2="6773.29" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_98" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2222.57 3455.51) rotate(90) scale(3581.25 1740.45)">
+<stop offset="0.0619708" stop-color="#A3A3A3"/>
+<stop offset="1" stop-color="#4B0000"/>
+</radialGradient>
+<linearGradient id="paint2_linear_0_98" x1="2222.58" y1="137.732" x2="2222.58" y2="6773.29" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="paint3_radial_0_98" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2222.57 3455.51) rotate(90) scale(3581.25 1740.45)">
+<stop offset="0.0619708" stop-color="#A3A3A3"/>
+<stop offset="1" stop-color="#4B0000"/>
+</radialGradient>
+<linearGradient id="paint4_linear_0_98" x1="2222.58" y1="137.732" x2="2222.58" y2="6773.29" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="paint5_radial_0_98" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2222.57 3455.51) rotate(90) scale(3581.25 1740.45)">
+<stop offset="0.0619708" stop-color="#A3A3A3"/>
+<stop offset="1" stop-color="#4B0000"/>
+</radialGradient>
+<path id="stroke0_0_98" d="M3521.24 5422.34C3227.65 6241.73 2755.28 6773.29 2222.57 6773.29C1794.18 6773.29 1404.8 6429.52 1116.05 5868.73C1116.05 5868.73 -1323.09 4298.04 1501.38 3664.2C4325.85 3030.37 904.884 1542.91 904.884 1542.91C1196.85 692.813 1678.21 137.731 2222.57 137.731C2860.02 137.731 3411.06 898.853 3672.78 2003.52L3597.01 3712.93L3521.24 5422.34Z" fill-rule="evenodd" clip-rule="evenodd"/>
+<path id="stroke1_0_98" d="M610.166 3455.51C610.166 4406.38 804.565 5263.81 1116.05 5868.73C1116.05 5868.73 -1323.09 4298.04 1501.38 3664.2C4325.85 3030.37 904.884 1542.91 904.884 1542.91C719.236 2083.45 610.166 2743.27 610.166 3455.51Z"/>
+<path id="stroke2_0_98" d="M3521.24 5422.34C3718.44 4871.97 3834.98 4191.74 3834.98 3455.51C3834.98 2934.79 3776.68 2442.08 3672.78 2003.52L3597.01 3712.93L3521.24 5422.34Z"/>
+</defs>
+</svg>
