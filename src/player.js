@@ -82,11 +82,11 @@ for (const item of document.querySelectorAll("[data-track]")) {
       pressAnimation?.cancel();
       pressAnimation = track.animate(
         [
-          { transform: "scale(1)" },
-          { transform: "scale(.92)", offset: .35 },
+          { transform: "scale(1)", easing: "ease-out" },
+          { transform: "scale(.95)", offset: .4, easing: "ease-in-out" },
           { transform: "scale(1)" },
         ],
-        { duration: 240, easing: "ease-out" },
+        { duration: 360 },
       );
     }
 
