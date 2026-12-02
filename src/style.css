@@ -131,7 +131,7 @@ img { display: block; }
 
 .record {
   position: absolute;
-  inset: 0 auto 0 -47.05cqw;
+  inset: 0 auto 0 -51.5cqw;
   width: 100%;
 }
 .vinyl, .label { position: absolute; overflow: hidden; }
@@ -195,7 +195,7 @@ footer {
   .playlist { --record-width: 64vw; }
   .record-rail { top: -6vw; }
   .record-anchor { top: 14svh; }
-  .record { left: 59vw; opacity: .34; }
+  .record { left: 76vw; opacity: .34; }
   .tracks { gap: 9px; }
   .track { padding: 10px; min-height: 64px; }
   footer { padding-block: 9vw 13vw; gap: 12vw; }
