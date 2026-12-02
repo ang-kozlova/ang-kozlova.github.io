@@ -112,16 +112,27 @@ img { display: block; }
   margin-inline: auto;
   padding: 6.94% 0;
   scroll-margin-top: 24px;
+  --record-width: 83.26cqw;
 }
 .playlist-inner { position: relative; width: 52.92%; margin-left: 36.67%; }
 .playlist h2 { margin-bottom: 2.78cqw; font: 500 clamp(26px, 3.05cqw, 44px)/1.07 var(--hand); }
+.record-rail {
+  position: absolute;
+  inset: 17.02cqw 0 0;
+  pointer-events: none;
+}
+
+.record-anchor {
+  position: sticky;
+  top: calc((100svh - var(--record-width)) / 2);
+  width: var(--record-width);
+  aspect-ratio: 1199 / 1202;
+}
+
 .record {
   position: absolute;
-  top: 17.02cqw;
-  left: -50.05cqw;
-  width: 83.26cqw;
-  aspect-ratio: 1199 / 1202;
-  pointer-events: none;
+  inset: 0 auto 0 -47.05cqw;
+  width: 100%;
 }
 .vinyl, .label { position: absolute; overflow: hidden; }
 .vinyl { inset: 0; }
@@ -181,7 +192,10 @@ footer {
   .playlist { padding: 8vw 0 13vw; }
   .playlist-inner { width: 90%; margin-inline: auto; }
   .playlist h2 { margin-bottom: 7vw; }
-  .record { left: 59vw; top: -6vw; width: 64vw; opacity: .34; }
+  .playlist { --record-width: 64vw; }
+  .record-rail { top: -6vw; }
+  .record-anchor { top: 14svh; }
+  .record { left: 59vw; opacity: .34; }
   .tracks { gap: 9px; }
   .track { padding: 10px; min-height: 64px; }
   footer { padding-block: 9vw 13vw; gap: 12vw; }
