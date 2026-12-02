@@ -5,36 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Музыка продолжается</title>
-  <script>
-    try {
-      if (localStorage.getItem("gift-theme") === "dark") document.documentElement.dataset.theme = "dark";
-    } catch {}
-  </script>
   <link rel="stylesheet" href="style.css">
   <script defer src="audio-files.js"></script>
   <script defer src="player.js"></script>
-  <script defer src="theme.js"></script>
 </head>
 <body>
-  <button class="theme-toggle" type="button" hidden>
-    <span class="theme-symbol" aria-hidden="true"></span>
-    <span class="theme-label">Тёмная тема</span>
-  </button>
   <main>
-    <div class="dark-art" aria-hidden="true">
-      <div class="dark-art-plane">
-        <div class="dark-field field-61"></div>
-        <div class="dark-field field-59"></div>
-        <div class="dark-field field-60"></div>
-        <div class="dark-field field-64"></div>
-      </div>
-    </div>
     <header class="opening">
       <div class="note">
-        <h1>Паша, <strong>Павлуша</strong>, Пашуля,<br class="desktop-break"> Павел, <strong>Пашенька</strong>, Паштет!</h1>
+        <h1>Паша, Павлуша, Пашуля,<br class="desktop-break"> Павел, Пашенька, Паштет!</h1>
         <p>тут то, что не<br class="desktop-break"> поместилось на<br class="desktop-break"> пластинку. Поэтому<br class="desktop-break"> музыка продолжается</p>
-        <img class="glass-image" src="assets/dark/glass.png" width="1726" height="1580" alt="">
-        <a class="signature" href="#playlist" aria-label="Перейти к плейлисту"><img class="signature-light" src="assets/0-vector70.svg" alt=""></a>
+        <a class="signature" href="#playlist" aria-label="Перейти к плейлисту"><img src="assets/0-vector70.svg" alt=""></a>
       </div>
     </header>
     <section class="collage" aria-label="Пожелания Паше">
