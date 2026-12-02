@@ -2,9 +2,10 @@
 
 const themeToggle = document.querySelector(".theme-toggle");
 const themeRoot = document.documentElement;
+const themeLabel = themeToggle.querySelector(".theme-label");
 
 function updateThemeToggle() {
-  themeToggle.setAttribute("aria-pressed", String(themeRoot.dataset.theme === "dark"));
+  themeLabel.textContent = themeRoot.dataset.theme === "dark" ? "Светлая тема" : "Тёмная тема";
 }
 
 themeToggle.addEventListener("click", () => {
