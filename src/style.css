@@ -293,7 +293,18 @@ footer {
   }
 }
 
-.title-text { font: 500 clamp(20px, 2.22cqw, 32px)/1.1 var(--hand); }
+.title-tishina {
+  width: min(100%, 287px);
+  aspect-ratio: 287 / 28;
+  overflow: hidden;
+  position: relative;
+}
+
+.title-tishina .lettering {
+  position: absolute;
+  top: .89%;
+  height: 130.36%;
+}
 
 .cover-placeholder {
   position: absolute;
