@@ -33,3 +33,8 @@ for asset in audio-files.js player.js style.css; do
 done
 
 test -s dist/index.html
+
+# Publish the New Year game as a separate page.
+mkdir -p dist/game-2027
+cp src/game-2027.html dist/game-2027/index.html
+test -s dist/game-2027/index.html
